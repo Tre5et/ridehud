@@ -3,7 +3,7 @@ package net.treset.ridehud.render;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -38,14 +38,14 @@ public abstract class BarRenderer implements VehicleStatsRenderer {
 
         int[] pos = VehicleStatsRenderer.getBottomCenterCoord(xBarOffset, yBarOffset + totalOffset);
 
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, barBackground, pos[0], pos[1], 91, 5);
+        ctx.blitSprite(GuiPipeline.TEXTURED, barBackground, pos[0], pos[1], 91, 5);
 
         int overlayWidth = (int)Math.round(91d * stats.getScore(Config.displayMode.getOptionIndex() == 1));
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, barProgress, 91, 5, 0, 0, pos[0], pos[1], overlayWidth, 5);
+        ctx.blitSprite(GuiPipeline.TEXTURED, barProgress, 91, 5, 0, 0, pos[0], pos[1], overlayWidth, 5);
 
         //render icon
         int[] icoPos = VehicleStatsRenderer.getBottomCenterCoord(xIconOffset, yIconOffset + totalOffset);
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, icon, icoPos[0], icoPos[1], 18, 18);
+        ctx.blitSprite(GuiPipeline.TEXTURED, icon, icoPos[0], icoPos[1], 18, 18);
 
         //render text
         if(Config.displayText.getBoolean()) {
