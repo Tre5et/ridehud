@@ -3,7 +3,7 @@ package net.treset.ridehud.render;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.treset.ridehud.config.Config;
@@ -37,15 +37,15 @@ public class HealthStatsRenderer implements VehicleStatsRenderer {
 
             //render half hearts
             if (maxHealth % 2 != 0 && i == maxHearts - (int)(stats.getMin() / 2)) {
-                ctx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_VEHICLE_UNAVAILABLE, 9, 9, 0, 0, pos[0], pos[1],4, 9);
-                ctx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_VEHICLE_CONTAINER, 9, 9, 4, 0,pos[0] + 4, pos[1], 5 - heartOverlapFix, 9);
+                ctx.blitSprite(GuiPipeline.TEXTURED, HEART_VEHICLE_UNAVAILABLE, 9, 9, 0, 0, pos[0], pos[1],4, 9);
+                ctx.blitSprite(GuiPipeline.TEXTURED, HEART_VEHICLE_CONTAINER, 9, 9, 4, 0,pos[0] + 4, pos[1], 5 - heartOverlapFix, 9);
                 if (stats.getValue(true) == maxHealth) {
-                    ctx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_VEHICLE_HALF, 9, 9, 4, 0, pos[0] + 4, pos[1], 5 - heartOverlapFix, 9);
+                    ctx.blitSprite(GuiPipeline.TEXTURED, HEART_VEHICLE_HALF, 9, 9, 4, 0, pos[0] + 4, pos[1], 5 - heartOverlapFix, 9);
                 }
 
             } else {
                 //render unavailable hearts
-                ctx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_VEHICLE_UNAVAILABLE, 9, 9, 0, 0, pos[0], pos[1], 9 - heartOverlapFix, 9);
+                ctx.blitSprite(GuiPipeline.TEXTURED, HEART_VEHICLE_UNAVAILABLE, 9, 9, 0, 0, pos[0], pos[1], 9 - heartOverlapFix, 9);
             }
         }
 

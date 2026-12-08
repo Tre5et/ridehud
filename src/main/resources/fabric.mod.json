@@ -39,8 +39,8 @@
   "depends": {
     "fabricloader": ">=0.14.20",
     "fabric-api": "*",
-    "vanillaconfig": "~1.2.17-",
-    "minecraft": ">=26.3",
+    "vanillaconfig": "~1.2.19-",
+    "minecraft": ">=26.4",
     "java": ">=21"
   },
   "suggests": {
